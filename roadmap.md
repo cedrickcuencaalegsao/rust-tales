@@ -83,17 +83,17 @@ Build the backend application runtime using Axum and Tokio.
 
 ### Tasks
 
-- [ ] Initialize the Axum server.
-- [ ] Implement application lifecycle management.
-- [ ] Implement routing and route groups.
+- [x] Initialize the Axum server.
+- [x] Implement application lifecycle management.
+- [x] Implement routing and route groups.
 - [ ] Define request and response abstractions.
-- [ ] Add REST API support.
-- [ ] Build the middleware pipeline.
-- [ ] Add request ID handling.
-- [ ] Add request logging and tracing.
-- [ ] Implement liveness and readiness endpoints.
-- [ ] Implement graceful shutdown.
-- [ ] Define the composition root for wiring adapters and application services.
+- [x] Add REST API support.
+- [x] Build the middleware pipeline.
+- [x] Add request ID handling.
+- [x] Add request logging and tracing.
+- [x] Implement liveness and readiness endpoints.
+- [x] Implement graceful shutdown.
+- [x] Define the composition root for wiring adapters and application services.
 
 ### Deliverable
 
