@@ -1,0 +1,17 @@
+.git
+.github
+target
+rust_modules
+generated
+dist
+build
+dx
+storage
+secrets
+*.secret.toml
+.env
+.env.*
+.idea
+.vscode
+.DS_Store
+*.log
