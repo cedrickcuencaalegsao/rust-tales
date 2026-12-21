@@ -1,0 +1,13 @@
+[package]
+name = "rust_tales_logging"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+rust_tales_config.workspace = true
+rust_tales_core.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true

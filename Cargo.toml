@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+# Add crates here as their phase starts. The other crates/ folders have empty manifests.
+members = [
+    "crates/rust_tales_core",
+    "crates/rust_tales_config",
+    "crates/rust_tales_logging",
+    "crates/rust_tales_cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+rust_tales_core = { path = "crates/rust_tales_core" }
+rust_tales_config = { path = "crates/rust_tales_config" }
+rust_tales_logging = { path = "crates/rust_tales_logging" }
+
+clap = { version = "4", features = ["derive"] }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
