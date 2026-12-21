@@ -38,6 +38,8 @@ pub struct ServerConfig {
     pub request_timeout: u64,
     /// Seconds.
     pub graceful_shutdown_timeout: u64,
+    /// Seconds to keep serving after `/ready` starts failing.
+    pub shutdown_delay: u64,
 }
 
 impl Default for ServerConfig {
@@ -48,6 +50,7 @@ impl Default for ServerConfig {
             workers: 4,
             request_timeout: 30,
             graceful_shutdown_timeout: 30,
+            shutdown_delay: 0,
         }
     }
 }

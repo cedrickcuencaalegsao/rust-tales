@@ -1,0 +1,11 @@
+[app]
+name = "hello_world"
+
+[server]
+host = "127.0.0.1"
+port = 8080
+shutdown_delay = 5
+
+[logging]
+level = "info"
+format = "pretty"

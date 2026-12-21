@@ -9,8 +9,25 @@ mod application;
 mod domain;
 mod ports;
 
-fn main() {
-    println!("Hello from {}!", env!("CARGO_PKG_NAME"));
+use rust_tales_server::{
+    axum::{routing::get, Router},
+    init_logging, Application, Config, Data, Result,
+};
+
+async fn hello() -> Data<&'static str> {
+    Data {
+        data: "Hello from Rust Tales",
+    }
+}
+
+fn main() -> Result<()> {
+    // Composition root: wire adapters to application services here.
+    let config = Config::load("config")?;
+    init_logging(&config.logging)?;
+
+    Application::new(&config.server)
+        .routes(Router::new().route("/hello", get(hello)))
+        .run()
 }
 "#;
 
@@ -31,10 +48,12 @@ pub fn create(name: &str) -> Result<()> {
     }
 
     write(&root.join("src/main.rs"), MAIN_RS)?;
+    let server = concat!(env!("CARGO_MANIFEST_DIR"), "/../rust_tales_server");
     write(
         &root.join("Cargo.toml"),
         &format!(
-            "[package]\nname = \"{name}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[workspace]\n"
+            "[package]\nname = \"{name}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n\
+             [dependencies]\nrust_tales_server = {{ path = '{server}' }}\n\n[workspace]\n"
         ),
     )?;
     write(

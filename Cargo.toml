@@ -6,6 +6,8 @@ members = [
     "crates/rust_tales_config",
     "crates/rust_tales_logging",
     "crates/rust_tales_cli",
+    "crates/rust_tales_server",
+    "examples/hello_world",
 ]
 
 [workspace.package]
@@ -17,7 +19,12 @@ license = "MIT OR Apache-2.0"
 rust_tales_core = { path = "crates/rust_tales_core" }
 rust_tales_config = { path = "crates/rust_tales_config" }
 rust_tales_logging = { path = "crates/rust_tales_logging" }
+rust_tales_server = { path = "crates/rust_tales_server" }
 
+axum = "0.8"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6.7", features = ["request-id", "timeout", "trace"] }
 clap = { version = "4", features = ["derive"] }
 serde = { version = "1", features = ["derive"] }
 thiserror = "2"
